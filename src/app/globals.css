@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #08090b;
+  --color-panel: #101216;
+  --color-bone: #ece6da;
+  --color-ash: #a39e94;
+  --color-ember: #ff5b2e;
+  --color-line: rgb(236 230 218 / 0.12);
+  --font-display: var(--font-sora), "Inter", system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* En @layer base para que las utilidades de Tailwind (min-w-*) puedan sobrescribirlo. */
+@layer base {
+  * {
+    min-width: 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background:
+    radial-gradient(60rem 40rem at 78% 18%, rgb(255 91 46 / 0.09), transparent 60%),
+    radial-gradient(50rem 50rem at 10% 90%, rgb(236 230 218 / 0.05), transparent 60%),
+    var(--color-void);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-void);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.scene-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.scene-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Paneles de vidrio para mantener legibilidad sobre las partículas. */
+.glass {
+  background: rgb(16 18 22 / 0.62);
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/* Reveal al hacer scroll (lo activa Reveal.tsx). */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Línea con barrido de luz para el borde de las tarjetas. */
+.edge {
+  position: relative;
+  isolation: isolate;
+}
+.edge::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(130deg, rgb(255 91 46 / 0.7), transparent 35%, transparent 65%, rgb(236 230 218 / 0.35));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+.edge:hover::before,
+.edge:focus-within::before {
+  opacity: 1;
+}
+
+.orbit {
+  animation: orbit 14s linear infinite;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .orbit {
+    animation: none;
+  }
+}

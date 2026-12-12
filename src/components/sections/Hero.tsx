@@ -1,0 +1,65 @@
+import type { SectionProps } from "./types";
+import { Reveal } from "../Reveal";
+
+export function Hero({ profile, t }: SectionProps) {
+  return (
+    <section
+      id="inicio"
+      data-shape="0"
+      data-side="right"
+      data-alpha="1"
+      aria-labelledby="hero-title"
+      className="relative mx-auto flex min-h-svh max-w-[1240px] flex-col justify-end px-5 pt-32 pb-12 md:justify-center md:px-8"
+    >
+      <div className="max-w-2xl">
+        <Reveal>
+          <p className="mb-6 flex items-center gap-3 text-sm text-ash">
+            <span className="relative flex size-2.5" aria-hidden>
+              <span className="absolute inset-0 animate-ping rounded-full bg-ember opacity-60 motion-reduce:animate-none" />
+              <span className="relative size-2.5 rounded-full bg-ember" />
+            </span>
+            {profile.location}
+          </p>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1
+            id="hero-title"
+            className="font-display text-[clamp(2.6rem,6.2vw,5.25rem)] leading-[0.98] font-semibold tracking-tight text-bone"
+          >
+            Heri
+            <br />
+            Espinosa
+          </h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p className="mt-5 font-display text-lg font-medium text-ember md:text-xl">{profile.headline}</p>
+          <p className="mt-4 max-w-xl text-lg text-ash">{profile.intro}</p>
+        </Reveal>
+        <Reveal delay={240} className="mt-8 flex flex-wrap gap-3">
+          <a
+            href="#proyectos"
+            className="flex min-h-12 items-center rounded-full bg-ember px-6 font-semibold text-void transition hover:bg-bone"
+          >
+            {t.hero.ctaPrimary}
+          </a>
+          <a
+            href="#contacto"
+            className="flex min-h-12 items-center rounded-full border border-line px-6 text-bone transition hover:border-bone"
+          >
+            {t.hero.ctaSecondary}
+          </a>
+        </Reveal>
+      </div>
+
+      <Reveal delay={320} as="dl" className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:mt-20 md:grid-cols-4">
+        {profile.stats.map((s) => (
+          <div key={s.label} className="bg-void/80 p-5 backdrop-blur md:p-6">
+            <dt className="sr-only">{s.label}</dt>
+            <dd className="font-display text-2xl font-semibold text-bone md:text-3xl">{s.value}</dd>
+            <dd className="mt-1 text-sm leading-snug text-ash">{s.label}</dd>
+          </div>
+        ))}
+      </Reveal>
+    </section>
+  );
+}
