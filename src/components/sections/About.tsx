@@ -14,7 +14,8 @@ export function About({ profile, t }: SectionProps) {
       className="mx-auto max-w-[1240px] px-5 py-28 md:px-8"
     >
       <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-        <Reveal className="relative mx-auto w-56 md:w-72">
+        {/* Tamaños por breakpoint calculados para que retrato + órbita (-inset-4) no desborden la columna. */}
+        <Reveal className="relative mx-auto w-64 sm:w-72 lg:w-80 xl:w-96">
           <div
             className="orbit absolute -inset-4 rounded-full border border-dashed border-ember/50"
             aria-hidden
@@ -26,7 +27,7 @@ export function About({ profile, t }: SectionProps) {
             width={480}
             height={480}
             priority={false}
-            className="relative aspect-square w-full rounded-full object-cover grayscale-[35%]"
+            className="relative aspect-square w-full rounded-full object-cover"
           />
         </Reveal>
         <div>
