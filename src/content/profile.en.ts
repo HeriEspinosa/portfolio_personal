@@ -40,7 +40,7 @@ const raw = {
   ...contact,
   stats: [
     { value: "5+", label: "years of software development experience" },
-    { value: "1,000+", label: "automated tests in MCSupport" },
+    { value: "6", label: "programming languages: JavaScript, TypeScript, Python, Rust, T-SQL and C#" },
     { value: "12", label: "MCP tools for AI-assisted incident analysis" },
     { value: "2", label: "DGII e-invoicing providers integrated with NetSuite" },
   ],
@@ -219,6 +219,7 @@ const raw = {
     { name: "SuiteScript", years: "3+" },
     { name: "Python", years: "2+" },
     { name: "C#", years: "2" },
+    { name: "Rust", years: "0.5" },
   ],
   credentials: [
     { title: "Master's in Big Data & Business Intelligence + Master's in Enterprise AI", issuer: "ENEB, Barcelona", date: "In progress", kind: "education" },

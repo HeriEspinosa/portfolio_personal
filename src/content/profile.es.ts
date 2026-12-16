@@ -44,7 +44,7 @@ const raw = {
   ...contact,
   stats: [
     { value: "5+", label: "años de experiencia en desarrollo de software" },
-    { value: "1.000+", label: "pruebas automatizadas en MCSupport" },
+    { value: "6", label: "lenguajes de programación: JavaScript, TypeScript, Python, Rust, T-SQL y C#" },
     { value: "12", label: "herramientas MCP para el análisis de incidentes con IA" },
     { value: "2", label: "proveedores de facturación electrónica (DGII) integrados con NetSuite" },
   ],
@@ -223,6 +223,7 @@ const raw = {
     { name: "SuiteScript", years: "3+" },
     { name: "Python", years: "2+" },
     { name: "C#", years: "2" },
+    { name: "Rust", years: "0.5" },
   ],
   credentials: [
     { title: "Máster en Big Data y Business Intelligence + Máster en IA Empresarial", issuer: "ENEB, Barcelona", date: "En curso", kind: "education" },
