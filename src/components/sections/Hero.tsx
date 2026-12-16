@@ -1,6 +1,9 @@
 import type { SectionProps } from "./types";
-import { Reveal } from "../Reveal";
 
+/**
+ * El hero usa la entrada CSS `.rise` en lugar de <Reveal>: es lo primero que se ve y
+ * contiene el elemento LCP, así que no debe esperar a que hidrate JavaScript.
+ */
 export function Hero({ profile, t }: SectionProps) {
   return (
     <section
@@ -12,7 +15,7 @@ export function Hero({ profile, t }: SectionProps) {
       className="relative mx-auto flex min-h-svh max-w-[1240px] flex-col justify-end px-5 pt-32 pb-12 md:justify-center md:px-8"
     >
       <div className="max-w-2xl">
-        <Reveal>
+        <div className="rise">
           <p className="mb-6 flex items-center gap-3 text-sm text-ash">
             <span className="relative flex size-2.5" aria-hidden>
               <span className="absolute inset-0 animate-ping rounded-full bg-ember opacity-60 motion-reduce:animate-none" />
@@ -20,8 +23,8 @@ export function Hero({ profile, t }: SectionProps) {
             </span>
             {profile.location}
           </p>
-        </Reveal>
-        <Reveal delay={80}>
+        </div>
+        <div className="rise [--delay:80ms]">
           <h1
             id="hero-title"
             className="font-display text-[clamp(2.6rem,6.2vw,5.25rem)] leading-[0.98] font-semibold tracking-tight text-bone"
@@ -30,12 +33,12 @@ export function Hero({ profile, t }: SectionProps) {
             <br />
             Espinosa
           </h1>
-        </Reveal>
-        <Reveal delay={160}>
+        </div>
+        <div className="rise [--delay:160ms]">
           <p className="mt-5 font-display text-lg font-medium text-ember md:text-xl">{profile.headline}</p>
           <p className="mt-4 max-w-xl text-lg text-ash">{profile.intro}</p>
-        </Reveal>
-        <Reveal delay={240} className="mt-8 flex flex-wrap gap-3">
+        </div>
+        <div className="rise mt-8 flex flex-wrap gap-3 [--delay:240ms]">
           <a
             href="#proyectos"
             className="flex min-h-12 items-center rounded-full bg-ember px-6 font-semibold text-void transition hover:bg-bone"
@@ -48,18 +51,20 @@ export function Hero({ profile, t }: SectionProps) {
           >
             {t.hero.ctaSecondary}
           </a>
-        </Reveal>
+        </div>
       </div>
 
-      <Reveal delay={320} as="dl" className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:mt-20 md:grid-cols-4">
+      <dl className="rise [--delay:320ms] mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:mt-20 md:grid-cols-4">
         {profile.stats.map((s) => (
-          <div key={s.label} className="bg-void/80 p-5 backdrop-blur md:p-6">
+          // Sin backdrop-blur: sobre la escena animada se recalculaba en cada frame y,
+          // con el fondo al 80 % de opacidad, el desenfoque apenas se percibía.
+          <div key={s.label} className="bg-void/80 p-5 md:p-6">
             <dt className="sr-only">{s.label}</dt>
             <dd className="font-display text-2xl font-semibold text-bone md:text-3xl">{s.value}</dd>
             <dd className="mt-1 text-sm leading-snug text-ash">{s.label}</dd>
           </div>
         ))}
-      </Reveal>
+      </dl>
     </section>
   );
 }

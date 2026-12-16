@@ -29,7 +29,8 @@ export function Projects({ profile, t }: SectionProps) {
                 </span>
               )}
               <p className="text-sm text-ash">
-                {p.context} · {p.period}
+                {p.context}
+                {p.period && ` · ${p.period}`}
               </p>
               <h3 className="mt-2 font-display text-2xl font-semibold text-bone">{p.name}</h3>
               <p className="mt-1 text-ember">{p.tagline}</p>

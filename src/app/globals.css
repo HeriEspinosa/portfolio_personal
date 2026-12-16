@@ -85,6 +85,30 @@ body {
   transform: none;
 }
 
+/*
+ * Entrada del hero solo con CSS: arranca en la primera pintura, sin esperar a la
+ * hidratación, para no retrasar el LCP. Misma curva y recorrido que .reveal.
+ */
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0ms) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+/* La escena aparece con un fundido en lugar de surgir de golpe al montarse diferida. */
+.scene-canvas {
+  animation: scene-in 1.2s ease-out both;
+}
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Línea con barrido de luz para el borde de las tarjetas. */
 .edge {
   position: relative;
@@ -128,6 +152,10 @@ body {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .rise,
+  .scene-canvas {
+    animation: none;
   }
   .orbit {
     animation: none;

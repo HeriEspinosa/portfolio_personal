@@ -22,7 +22,8 @@ export const ProjectSchema = z.object({
   name: nonEmpty,
   tagline: nonEmpty,
   context: nonEmpty,
-  period: nonEmpty,
+  /** Opcional: algunos proyectos (p. ej. servicios en uso continuo) no tienen un período definido. */
+  period: nonEmpty.optional(),
   highlights: z.array(nonEmpty).min(1).max(4),
   stack: z.array(nonEmpty).min(1),
   metric: z.object({ value: nonEmpty, label: nonEmpty }).optional(),
