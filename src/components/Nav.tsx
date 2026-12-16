@@ -1,5 +1,6 @@
 import { localePath, type Locale } from "@/i18n/config";
 import type { UiDict } from "@/i18n/ui";
+import Image from "next/image";
 
 type Props = { name: string; locale: Locale; t: UiDict };
 
@@ -16,18 +17,29 @@ export function Nav({ name, locale, t }: Props) {
     <header className="fixed inset-x-0 top-0 z-30">
       <nav
         aria-label={t.nav.primary}
-        className="glass mx-3 mt-3 flex max-w-[1240px] items-center justify-between gap-3 rounded-full px-3 py-2 sm:mx-4 xl:mx-auto"
+        className="glass mx-3 mt-3 flex max-w-400 items-center justify-between gap-3 rounded-full px-3 py-2 sm:mx-4 xl:mx-auto"
       >
-        <a href="#inicio" className="flex min-h-11 items-center gap-3 font-display font-semibold">
-          <span className="grid size-8 place-items-center rounded-full bg-ember text-xs text-void" aria-hidden>
-            HE
-          </span>
+        <a
+          href="#inicio"
+          className="flex min-h-11 items-center gap-3 font-display font-semibold"
+        >
+          <Image
+            src={"/photo.jpg"}
+            alt="HE"
+            width={40}
+            height={40}
+            className="grid size-8 place-items-center rounded-full bg-ember text-xs text-white"
+            aria-hidden
+          ></Image>
           <span className="hidden sm:inline">{name}</span>
         </a>
         <ul className="hidden items-center gap-1 md:flex">
           {items.map((i) => (
             <li key={i.href}>
-              <a href={i.href} className="rounded-full px-4 py-2.5 text-sm text-ash transition hover:text-bone">
+              <a
+                href={i.href}
+                className="rounded-full px-4 py-2.5 text-sm text-ash transition hover:text-bone"
+              >
                 {i.label}
               </a>
             </li>

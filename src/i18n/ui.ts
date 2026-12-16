@@ -8,7 +8,7 @@ export type UiDict = {
   switchLabel: string;
   switchTo: string;
   hero: { ctaPrimary: string; ctaSecondary: string };
-  about: Section & { portraitAlt: string };
+  about: Section & { portraitAlt: string; specialties: string; preferredStack: string };
   projects: Section & { stackLabel: string; linksLabel: string; upcoming: string };
   experience: Section;
   stack: Section & { languages: string; credentials: string };
@@ -22,23 +22,35 @@ export const ui: Record<Locale, UiDict> = {
     nav: { about: "Sobre mí", projects: "Proyectos", experience: "Experiencia", stack: "Stack", contact: "Contacto", primary: "Principal" },
     switchLabel: "EN",
     switchTo: "Ver el sitio en inglés",
-    hero: { ctaPrimary: "Ver proyectos", ctaSecondary: "Hablemos" },
-    about: { kicker: "Sobre mí", title: "Software empresarial que llega a producción", portraitAlt: "Retrato de Heri Espinosa" },
-    projects: { kicker: "Proyectos", title: "Sistemas en producción, de la base de datos a la IA", stackLabel: "Stack", linksLabel: "Enlaces", upcoming: "Próximamente" },
-    experience: { kicker: "Experiencia", title: "De administrar datos a construir productos completos" },
-    stack: { kicker: "Stack", title: "Herramientas que uso a diario", languages: "Años por lenguaje", credentials: "Formación y certificaciones" },
+    hero: { ctaPrimary: "Ver proyectos", ctaSecondary: "Contactar" },
+    about: {
+      kicker: "Sobre mí",
+      title: "Soluciones de software empresarial, de la idea a producción",
+      portraitAlt: "Retrato de Heri Espinosa",
+      specialties: "Me especializo en",
+      preferredStack: "Mi stack preferido",
+    },
+    projects: {
+      kicker: "Proyectos",
+      title: "Proyectos destacados: de la base de datos a la inteligencia artificial",
+      stackLabel: "Stack",
+      linksLabel: "Enlaces",
+      upcoming: "Próximamente",
+    },
+    experience: { kicker: "Experiencia", title: "Trayectoria: de la administración de datos al desarrollo de productos" },
+    stack: { kicker: "Stack", title: "Tecnologías y herramientas", languages: "Experiencia por lenguaje (años)", credentials: "Formación y certificaciones" },
     contact: {
       kicker: "Contacto",
-      title: "¿Construimos algo juntos?",
-      body: "Proyectos full stack, integraciones con NetSuite, optimización de bases de datos o soluciones con IA.",
+      title: "¿Conversamos sobre su próximo proyecto?",
+      body: "Desarrollo full stack, soluciones con IA, implementaciones e integraciones con NetSuite y administración de bases de datos SQL Server.",
       copy: "Copiar correo",
       copied: "Correo copiado",
       copyError: "No se pudo copiar",
     },
     meta: {
-      title: "Heri Espinosa · Full Stack, DBA, NetSuite e IA",
+      title: "Heri Espinosa · Ingeniero de Software Full Stack | IA, NetSuite y SQL Server",
       description:
-        "Heri Espinosa, ingeniero de software full stack: TypeScript, SQL Server, Oracle NetSuite e IA aplicada (RAG, agentes, MCP).",
+        "Heri Espinosa, Ingeniero en Informática con más de 5 años de experiencia: desarrollo full stack en JavaScript/TypeScript, soluciones con IA (LLMs, agentes, RAG), Oracle NetSuite (SuiteScript) y SQL Server.",
     },
   },
   en: {
@@ -46,23 +58,35 @@ export const ui: Record<Locale, UiDict> = {
     nav: { about: "About", projects: "Projects", experience: "Experience", stack: "Stack", contact: "Contact", primary: "Main" },
     switchLabel: "ES",
     switchTo: "Ver el sitio en español",
-    hero: { ctaPrimary: "See projects", ctaSecondary: "Let's talk" },
-    about: { kicker: "About", title: "Enterprise software that ships to production", portraitAlt: "Portrait of Heri Espinosa" },
-    projects: { kicker: "Projects", title: "Production systems, from the database to AI", stackLabel: "Stack", linksLabel: "Links", upcoming: "Coming soon" },
-    experience: { kicker: "Experience", title: "From managing data to building complete products" },
-    stack: { kicker: "Stack", title: "Tools I use every day", languages: "Years per language", credentials: "Education and certifications" },
+    hero: { ctaPrimary: "View projects", ctaSecondary: "Get in touch" },
+    about: {
+      kicker: "About",
+      title: "Enterprise software solutions, from idea to production",
+      portraitAlt: "Portrait of Heri Espinosa",
+      specialties: "Areas of expertise",
+      preferredStack: "Preferred stack",
+    },
+    projects: {
+      kicker: "Projects",
+      title: "Featured projects: from the database to artificial intelligence",
+      stackLabel: "Stack",
+      linksLabel: "Links",
+      upcoming: "Coming soon",
+    },
+    experience: { kicker: "Experience", title: "Career path: from data administration to product development" },
+    stack: { kicker: "Stack", title: "Technologies and tools", languages: "Experience by language (years)", credentials: "Education and certifications" },
     contact: {
       kicker: "Contact",
-      title: "Shall we build something together?",
-      body: "Full stack projects, NetSuite integrations, database optimization or AI solutions.",
+      title: "Let's discuss your next project",
+      body: "Full stack development, AI solutions, NetSuite implementations and integrations, and SQL Server database administration.",
       copy: "Copy email",
       copied: "Email copied",
       copyError: "Couldn't copy",
     },
     meta: {
-      title: "Heri Espinosa · Full Stack, DBA, NetSuite & AI",
+      title: "Heri Espinosa · Full Stack Software Engineer | AI, NetSuite & SQL Server",
       description:
-        "Heri Espinosa, full stack software engineer: TypeScript, SQL Server, Oracle NetSuite and applied AI (RAG, agents, MCP).",
+        "Heri Espinosa, Computer Engineer with 5+ years of experience: full stack JavaScript/TypeScript development, AI solutions (LLMs, agents, RAG), Oracle NetSuite (SuiteScript) and SQL Server.",
     },
   },
 };

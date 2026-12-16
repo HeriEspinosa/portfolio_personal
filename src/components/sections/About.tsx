@@ -31,24 +31,35 @@ export function About({ profile, t }: SectionProps) {
         </Reveal>
         <div>
           <SectionHeading id="about-title" kicker={t.about.kicker} title={t.about.title} />
-          {profile.about.map((p, i) => (
-            <Reveal key={i} delay={i * 80}>
-              <p className="mb-4 max-w-2xl text-lg text-ash">{p}</p>
-            </Reveal>
-          ))}
+          <Reveal>
+            <p className="max-w-2xl text-lg text-ash">{profile.about.lead}</p>
+          </Reveal>
+
+          {/* Áreas de especialización, en el orden definido en el contenido. */}
+          <Reveal delay={80} className="mt-8">
+            <h3 className="font-display text-lg font-semibold text-bone">{t.about.specialties}</h3>
+            <ul className="mt-4 max-w-2xl space-y-3">
+              {profile.about.specialties.map((s) => (
+                <li key={s} className="flex gap-3 text-ash">
+                  <span className="mt-2.5 block size-1.5 shrink-0 rounded-full bg-ember" aria-hidden />
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal delay={160} className="mt-8">
+            <h3 className="font-display text-lg font-semibold text-bone">{t.about.preferredStack}</h3>
+            <ul className="mt-4 flex max-w-2xl flex-wrap gap-2">
+              {profile.about.preferredStack.map((tool) => (
+                <li key={tool} className="rounded-full bg-bone/[0.06] px-3 py-1 text-sm text-bone/90">
+                  {tool}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </div>
-
-      <ul className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {profile.pillars.map((p, i) => (
-          <Reveal as="li" key={p.title} delay={i * 90} className="edge glass flex flex-col rounded-2xl p-6">
-            <span className="mb-6 block size-2 rounded-full bg-ember" aria-hidden />
-            <h3 className="font-display text-lg font-semibold text-bone">{p.title}</h3>
-            <p className="mt-2 flex-1 text-[15px] text-ash">{p.summary}</p>
-            <p className="mt-5 text-sm text-bone/80">{p.tools.join(" · ")}</p>
-          </Reveal>
-        ))}
-      </ul>
     </section>
   );
 }

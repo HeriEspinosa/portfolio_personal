@@ -7,10 +7,14 @@ export const LinkSchema = z.object({
   href: z.url(),
 });
 
-export const PillarSchema = z.object({
-  title: nonEmpty,
-  summary: nonEmpty,
-  tools: z.array(nonEmpty).min(1),
+/**
+ * Sección "Sobre mí": presentación, áreas de especialización y stack preferido.
+ * Se renderiza en ese mismo orden en la página.
+ */
+export const AboutSchema = z.object({
+  lead: nonEmpty,
+  specialties: z.array(nonEmpty).min(1),
+  preferredStack: z.array(nonEmpty).min(1),
 });
 
 export const ProjectSchema = z.object({
@@ -50,7 +54,7 @@ export const ProfileSchema = z.object({
   name: nonEmpty,
   headline: nonEmpty,
   intro: nonEmpty,
-  about: z.array(nonEmpty).min(1),
+  about: AboutSchema,
   location: nonEmpty,
   email: z.email(),
   /** Formato E.164, p. ej. +18094325562 */
@@ -58,7 +62,6 @@ export const ProfileSchema = z.object({
   phoneDisplay: nonEmpty,
   links: z.array(LinkSchema).min(1),
   stats: z.array(z.object({ value: nonEmpty, label: nonEmpty })).length(4),
-  pillars: z.array(PillarSchema).length(4),
   projects: z.array(ProjectSchema).min(1),
   jobs: z.array(JobSchema).min(1),
   stack: z.array(StackGroupSchema).min(1),

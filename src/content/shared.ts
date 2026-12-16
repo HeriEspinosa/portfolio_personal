@@ -11,6 +11,6 @@ export const contact = {
   phoneDisplay: "+1 809-432-5562",
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/heri-espinosa-fullstack-js/" },
-    { label: "GitHub", href: "https://github.com/IngHeriEspinosa" },
+    { label: "GitHub", href: "https://github.com/HeriEspinosa" },
   ],
 };
