@@ -2,10 +2,10 @@
  * Modos de render de la escena de fondo.
  *
  * - "full":   animación continua (deriva, rotación y reacción al puntero) en cada frame.
- * - "lite":   solo se dibuja mientras la escena transiciona entre secciones; en reposo
- *             no se generan frames. Se activa si el equipo no sostiene la animación continua.
- * - "static": movimiento reducido; la forma cambia sin interpolar y solo se redibuja al
- *             cambiar de sección.
+ * - "lite":   se activa sola si el equipo no sostiene la animación continua. La forma
+ *             cambia en un único frame al cambiar de sección; en reposo no se dibuja nada.
+ * - "static": prefers-reduced-motion. Se dibuja igual que "lite", pero por preferencia
+ *             del usuario, no por rendimiento.
  */
 export type SceneMode = "full" | "lite" | "static";
 

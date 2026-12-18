@@ -63,12 +63,24 @@ body {
   height: 100% !important;
 }
 
-/* Paneles de vidrio para mantener legibilidad sobre las partículas. */
+/*
+ * Paneles de vidrio para mantener legibilidad sobre las partículas.
+ * Solo se declara la propiedad estándar: el compilador de CSS añade -webkit- para Safari.
+ * Escribir ambas hacía que el build conservara solo la prefijada y Chrome no difuminaba.
+ */
 .glass {
   background: rgb(16 18 22 / 0.62);
   border: 1px solid var(--color-line);
   backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/*
+ * Modo "lite" (equipo que no sostiene la animación 3D): el desenfoque se recalcula en
+ * cada frame de scroll por cada panel visible, así que se sustituye por un fondo más opaco.
+ */
+:root[data-scene="lite"] .glass {
+  background: rgb(16 18 22 / 0.86);
+  backdrop-filter: none;
 }
 
 /* Reveal al hacer scroll (lo activa Reveal.tsx). */
@@ -83,6 +95,14 @@ body {
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* Sin JavaScript nadie añade .is-visible: el contenido se muestra directamente. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /*

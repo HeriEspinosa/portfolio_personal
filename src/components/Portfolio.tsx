@@ -9,6 +9,7 @@ import { Experience } from "./sections/Experience";
 import { Hero } from "./sections/Hero";
 import { Projects } from "./sections/Projects";
 import { Stack } from "./sections/Stack";
+import { StructuredData } from "./StructuredData";
 
 export function Portfolio({ locale }: { locale: Locale }) {
   const profile = getProfile(locale);
@@ -17,6 +18,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <StructuredData profile={profile} locale={locale} meta={t.meta} />
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ember focus:px-4 focus:py-2 focus:text-void"

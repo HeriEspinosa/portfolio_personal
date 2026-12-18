@@ -14,6 +14,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Raíz explícita: hay un package-lock.json suelto en la carpeta de usuario que hacía
+  // dudar a la detección automática y mostraba un aviso en cada build.
+  turbopack: { root: __dirname },
   reactStrictMode: true,
   poweredByHeader: false,
   ...(isPreviewExport

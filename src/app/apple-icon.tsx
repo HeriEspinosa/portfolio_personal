@@ -13,6 +13,9 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
+// Estática también en la vista previa (PREVIEW_EXPORT=1, output: export): Next exige
+// declararlo en los Route Handlers. En el build normal ya se generaba en el build.
+export const dynamic = "force-static";
 
 const EMBER = "#ff5b2e";
 const VOID = "#08090b";
@@ -41,5 +44,8 @@ function buildSvg(): string {
 
 export default function AppleIcon() {
   const src = `data:image/svg+xml;base64,${Buffer.from(buildSvg()).toString("base64")}`;
+  // ImageResponse (Satori) convierte este JSX en PNG en el servidor: no es HTML para el
+  // navegador y next/image no funciona aquí, así que la regla no aplica.
+  // eslint-disable-next-line @next/next/no-img-element
   return new ImageResponse(<img src={src} width={size.width} height={size.height} alt="" />, size);
 }

@@ -13,7 +13,8 @@ export type UiDict = {
   experience: Section;
   stack: Section & { languages: string; credentials: string };
   contact: { kicker: string; title: string; body: string; copy: string; copied: string; copyError: string };
-  meta: { title: string; description: string };
+  /** focus: línea corta de especialidades que se muestra en la imagen Open Graph. */
+  meta: { title: string; description: string; focus: string };
 };
 
 export const ui: Record<Locale, UiDict> = {
@@ -51,6 +52,7 @@ export const ui: Record<Locale, UiDict> = {
       title: "Heri Espinosa · Ingeniero de Software Full Stack | IA, NetSuite y SQL Server",
       description:
         "Heri Espinosa, Ingeniero en Informática con más de 5 años de experiencia: desarrollo full stack en JavaScript/TypeScript, soluciones con IA (LLMs, agentes, RAG), Oracle NetSuite (SuiteScript) y SQL Server.",
+      focus: "Full stack · IA · NetSuite · SQL Server",
     },
   },
   en: {
@@ -87,6 +89,7 @@ export const ui: Record<Locale, UiDict> = {
       title: "Heri Espinosa · Full Stack Software Engineer | AI, NetSuite & SQL Server",
       description:
         "Heri Espinosa, Computer Engineer with 5+ years of experience: full stack JavaScript/TypeScript development, AI solutions (LLMs, agents, RAG), Oracle NetSuite (SuiteScript) and SQL Server.",
+      focus: "Full stack · AI · NetSuite · SQL Server",
     },
   },
 };

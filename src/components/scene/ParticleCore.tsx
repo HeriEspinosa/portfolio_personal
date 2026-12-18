@@ -17,19 +17,10 @@ type Props = {
 const damp = (current: number, goal: number, lambda: number, dt: number): number =>
   current + (goal - current) * (1 - Math.exp(-lambda * dt));
 
-/**
- * Diferencia por debajo de la cual una interpolación se considera terminada.
- * 5e-3 unidades equivalen a menos de 1 px en pantalla: el corte es imperceptible.
- */
-const SETTLE_EPSILON = 5e-3;
-const isNear = (a: number, b: number): boolean => Math.abs(a - b) < SETTLE_EPSILON;
-
-/**
- * Paso máximo de simulación por frame. Evita saltos tras una pausa, pero en modo "lite"
- * (equipos lentos, ~10-20 FPS) se permite un paso mayor para que la transición dure lo
- * mismo en tiempo real y no se alargue generando más frames lentos.
- */
-const MAX_DT: Record<SceneMode, number> = { full: 0.05, lite: 0.1, static: 0.05 };
+/** Paso máximo de simulación por frame: evita saltos tras una pausa o un frame lento. */
+const MAX_DT = 0.05;
+/** Orientación fija de la nube cuando no hay animación continua. */
+const STILL_ROTATION = { x: 0.25, y: 0.6, z: 0 } as const;
 
 export function ParticleCore({ count, mode, source }: Props) {
   const { target } = source;
@@ -85,7 +76,7 @@ export function ParticleCore({ count, mode, source }: Props) {
     };
   }, [mode]);
 
-  // Modos bajo demanda ("lite" y "static"): sin bucle continuo. Se pide un frame al
+  // Modos bajo demanda ("lite" y "static"): sin bucle continuo. Se pide un único frame al
   // cambiar de sección o de tamaño, y uno al entrar en el modo para asentar la escena.
   useEffect(() => {
     if (mode === "full") return;
@@ -103,46 +94,31 @@ export function ParticleCore({ count, mode, source }: Props) {
     const p = points.current;
     const m = material.current;
     if (!p || !m) return;
-    const dt = Math.min(rawDt, MAX_DT[mode]);
     const goal = target.current;
     const u = m.uniforms as typeof uniforms;
 
-    if (mode === "static") {
+    // "lite" y "static": la escena salta directamente al objetivo en un solo frame.
+    // En equipos lentos cada frame cuesta ~80 ms; interpolar obligaría a encadenar
+    // decenas de ellos y el scroll iría a saltos durante cada cambio de sección.
+    if (mode !== "full") {
       u.uMorph.value = goal.shape;
       u.uAlpha.value = goal.alpha;
       p.position.set(goal.x, goal.y, 0);
       p.scale.setScalar(goal.scale);
-      p.rotation.set(0.25, 0.6, 0);
+      p.rotation.set(STILL_ROTATION.x, STILL_ROTATION.y, STILL_ROTATION.z);
       return;
     }
 
-    const tiltX = 0.2 + pointer.current.y * 0.18;
-    const tiltZ = pointer.current.x * -0.12;
-
-    // La deriva ambiental (tiempo del shader y giro lento) solo corre en modo "full".
-    if (mode === "full") {
-      u.uTime.value += dt;
-      p.rotation.y += dt * 0.08;
-    }
+    const dt = Math.min(rawDt, MAX_DT);
+    u.uTime.value += dt;
     u.uMorph.value = damp(u.uMorph.value, goal.shape, 2.2, dt);
     u.uAlpha.value = damp(u.uAlpha.value, goal.alpha, 3, dt);
     p.position.x = damp(p.position.x, goal.x, 2.5, dt);
     p.position.y = damp(p.position.y, goal.y, 2.5, dt);
     p.scale.setScalar(damp(p.scale.x, goal.scale, 2.5, dt));
-    p.rotation.x = damp(p.rotation.x, tiltX, 2, dt);
-    p.rotation.z = damp(p.rotation.z, tiltZ, 2, dt);
-
-    // En modo "lite" se siguen pidiendo frames solo mientras la transición no termina.
-    if (mode !== "lite") return;
-    const settled =
-      isNear(u.uMorph.value, goal.shape) &&
-      isNear(u.uAlpha.value, goal.alpha) &&
-      isNear(p.position.x, goal.x) &&
-      isNear(p.position.y, goal.y) &&
-      isNear(p.scale.x, goal.scale) &&
-      isNear(p.rotation.x, tiltX) &&
-      isNear(p.rotation.z, tiltZ);
-    if (!settled) invalidate();
+    p.rotation.y += dt * 0.08;
+    p.rotation.x = damp(p.rotation.x, 0.2 + pointer.current.y * 0.18, 2, dt);
+    p.rotation.z = damp(p.rotation.z, pointer.current.x * -0.12, 2, dt);
   });
 
   return (

@@ -31,23 +31,35 @@ function detect(): Capabilities {
 }
 
 export default function SceneCanvas() {
-  const [caps, setCaps] = useState<Capabilities | null>(null);
-  const [lite, setLite] = useState(false);
+  // El componente solo se monta en el cliente (dynamic con ssr: false en BackgroundScene),
+  // así que window existe y las capacidades se leen al crear el estado, sin render extra.
+  const [caps, setCaps] = useState<Capabilities>(detect);
+  const [lite, setLite] = useState(readLitePreference);
   const source = useSceneTarget();
 
+  // Solo se suscribe a cambios de "reducir movimiento" hechos con la página abierta.
   useEffect(() => {
-    setCaps(detect());
-    setLite(readLitePreference());
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onChange = () => setCaps(detect());
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  // Sin WebGL queda el fondo CSS (gradiente) definido en globals.css.
-  if (!caps?.webgl) return null;
+  const mode: SceneMode | null = !caps.webgl ? null : caps.reducedMotion ? "static" : lite ? "lite" : "full";
 
-  const mode: SceneMode = caps.reducedMotion ? "static" : lite ? "lite" : "full";
+  // Expone el modo en <html data-scene> para que el CSS adapte lo que depende de él
+  // (p. ej. en "lite" se quita el desenfoque de los paneles de vidrio).
+  useEffect(() => {
+    if (!mode) return;
+    const root = document.documentElement;
+    root.dataset.scene = mode;
+    return () => {
+      delete root.dataset.scene;
+    };
+  }, [mode]);
+
+  // Sin WebGL queda el fondo CSS (gradiente) definido en globals.css.
+  if (!mode) return null;
 
   // Si el equipo no sostiene la animación continua, se pasa a "lite" para el resto de la sesión.
   const degradeToLite = () => {

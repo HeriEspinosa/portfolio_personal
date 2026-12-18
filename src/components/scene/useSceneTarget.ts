@@ -51,7 +51,10 @@ export function useSceneTarget(): SceneTargetSource {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-shape]"));
     if (sections.length === 0) return;
 
+    let active: HTMLElement | undefined = sections[0];
+
     const apply = (el: HTMLElement) => {
+      active = el;
       const shape = Number(el.dataset.shape ?? 0);
       const side = el.dataset.side ?? "center";
       const isDesktop = desktop.matches;
@@ -76,8 +79,18 @@ export function useSceneTarget(): SceneTargetSource {
       { rootMargin: "-45% 0px -45% 0px" },
     );
     sections.forEach((s) => observer.observe(s));
-    if (sections[0]) apply(sections[0]);
-    return () => observer.disconnect();
+    if (active) apply(active);
+
+    // Al cruzar el breakpoint (rotar la tablet, redimensionar) se recalcula la posición
+    // de la sección activa; antes quedaba la de escritorio hasta el siguiente cambio de sección.
+    const onBreakpoint = () => {
+      if (active) apply(active);
+    };
+    desktop.addEventListener("change", onBreakpoint);
+    return () => {
+      observer.disconnect();
+      desktop.removeEventListener("change", onBreakpoint);
+    };
   }, [source]);
 
   return source;
