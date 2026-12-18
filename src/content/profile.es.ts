@@ -54,8 +54,9 @@ const raw = {
         "lenguajes de programación: JavaScript, TypeScript, Python, Rust, T-SQL y C#",
     },
     {
-      value: "12",
-      label: "herramientas MCP para el análisis de incidentes con IA",
+      value: "3",
+      label:
+        "Años de experiencia en consultoría y desarrollo en el ERP Oracle NetSuite",
     },
     {
       value: "2",

@@ -49,7 +49,11 @@ const raw = {
       label:
         "programming languages: JavaScript, TypeScript, Python, Rust, T-SQL and C#",
     },
-    { value: "12", label: "MCP tools for AI-assisted incident analysis" },
+    {
+      value: "3",
+      label:
+        "Years of experience in ERP Oracle NetSuite consulting and development",
+    },
     {
       value: "2",
       label: "DGII e-invoicing providers integrated with NetSuite",
