@@ -126,8 +126,6 @@ const raw = {
       name: "One Course / One Day",
       tagline: "Hands-on courses: one concept, one practice, one day",
       context: "Independent project",
-      period: "Planned launch: January 2027",
-      upcoming: true,
       links: [{ label: "GitHub", href: "https://github.com/HeriEspinosa/OneCourse_OneDay" }],
       highlights: [
         "Proprietary ONE Method: every concept requires a practice and every course is completed in one day. The ONE Check validator prevents publishing any course that does not meet the method, SEO, accessibility and language criteria.",

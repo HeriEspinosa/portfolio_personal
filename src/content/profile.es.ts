@@ -130,8 +130,6 @@ const raw = {
       name: "One Course / One Day",
       tagline: "Cursos prácticos: un concepto, una práctica, un día",
       context: "Proyecto propio",
-      period: "Lanzamiento previsto: enero 2027",
-      upcoming: true,
       links: [{ label: "GitHub", href: "https://github.com/HeriEspinosa/OneCourse_OneDay" }],
       highlights: [
         "Metodología propia ONE: cada concepto exige una práctica y cada curso se completa en un día. El validador ONE Check impide publicar un curso que no cumpla la metodología ni los criterios de SEO, accesibilidad e idiomas.",

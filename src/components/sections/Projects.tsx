@@ -13,13 +13,14 @@ export function Projects({ profile, t }: SectionProps) {
       className="mx-auto max-w-[1240px] px-5 py-28 md:px-8"
     >
       <SectionHeading id="projects-title" kicker={t.projects.kicker} title={t.projects.title} />
-      <ol className="flex flex-col gap-5">
+      {/* Tarjetas en dos columnas desde lg; dentro de cada tarjeta el contenido se apila en vertical. */}
+      <ol className="grid gap-5 lg:grid-cols-2">
         {profile.projects.map((p, i) => (
           <Reveal
             as="li"
             key={p.slug}
-            delay={i * 60}
-            className="edge glass grid gap-6 rounded-3xl p-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.6fr)_minmax(0,0.7fr)] md:p-8"
+            delay={(i % 2) * 60}
+            className="edge glass flex flex-col gap-6 rounded-3xl p-6 md:p-8"
           >
             <div>
               {p.upcoming && (
@@ -69,12 +70,6 @@ export function Projects({ profile, t }: SectionProps) {
                 ))}
               </ul>
             </div>
-            {p.metric && (
-              <div className="flex flex-row items-baseline gap-3 border-t border-line pt-5 md:flex-col md:items-end md:border-t-0 md:border-l md:pt-0 md:pl-6 md:text-right">
-                <span className="font-display text-4xl font-semibold text-ember">{p.metric.value}</span>
-                <span className="text-sm text-ash">{p.metric.label}</span>
-              </div>
-            )}
           </Reveal>
         ))}
       </ol>
