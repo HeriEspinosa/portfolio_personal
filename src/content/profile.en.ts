@@ -383,10 +383,12 @@ const raw = {
     {
       group: "Backend",
       items: [
-        "Nest.js",
         "Node.js",
+        "Python",
+        "Nest.js",
         "Express",
         "Hono",
+        "FastAPI",
         "Prisma",
         "Zod",
         "Socket.io",
@@ -439,6 +441,7 @@ const raw = {
         "Vercel",
         "Railway",
         "Supabase",
+        "DigitalOcean",
       ],
     },
   ],
